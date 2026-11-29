@@ -1,0 +1,73 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const educationAndCerts = [
+    { 
+        title: "B.Tech in Computer Science & Engineering (Artificial Intelligence)",
+        place: "GL Bajaj Institute of Technology and Management, Greater Noida",
+        period: "2023 - 2027",
+        text: "Specialization in Artificial Intelligence. Core coursework in Data Structures & Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Artificial Intelligence, and Computer Networks."
+    },
+    { 
+        title: "Hugging Face Agents Course — Certificate of Excellence",
+        place: "Hugging Face Academy",
+        period: "September 21, 2026",
+        text: "Verified Certificate of Excellence mastering multi-agent orchestrations, LangGraph tool binding, ReAct agent loops, and autonomous system design."
+    },
+    { 
+        title: "Claude Code in Action — Course Completion Badge",
+        place: "Claude Academy",
+        period: "September 23, 2026",
+        text: "Advanced credential in agentic terminal workflows, automated coding agents, and CLI orchestration."
+    },
+    { 
+        title: "Hack the Globe 2025 — Round 2 Qualifier",
+        place: "GlobalSpark",
+        period: "2025",
+        text: "Selected for Round 2 out of thousands of global applicants, designing scalable software engineering and algorithmic solutions for international challenges."
+    },
+    { 
+        title: "LeetCode & Competitive Programming (300+ Problems Solved)",
+        place: "LeetCode (@ansh62949)",
+        period: "Ongoing",
+        text: "300+ Data Structures & Algorithms problems solved across Arrays, Trees, Graphs, Dynamic Programming, and Greedy algorithms."
+    },
+    { 
+        title: "Walmart Global Tech — Advanced SWE Job Simulation",
+        place: "Walmart Global Tech & Forage",
+        period: "February 2025",
+        text: "Completed software engineering simulation covering advanced data structures, software architecture, relational database design, and data munging."
+    },
+    { 
+        title: "Hewlett Packard Enterprise — Software Engineering Job Simulation",
+        place: "Hewlett Packard Enterprise & Forage",
+        period: "February 2025",
+        text: "Completed simulation covering RESTful web services, unit testing suites, and API data upload architecture."
+    },
+    { 
+        title: "National Hackathons & Contests",
+        place: "NIT Delhi Code Slayer 2k25 & Quasar 4.0 Hackathon",
+        period: "2025",
+        text: "Participated and placed in national level competitive programming and hackathon challenges including NIT Delhi Code Slayer 2k25 and Quasar 4.0 24-Hour National Hackathon."
+    }
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Education &amp; Credentials</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                educationAndCerts.map((i) => (
+                    <ResumeDropdown title={i.title} place={i.place} period={i.period} text={i.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom /> 
+    </div>
+</Container>

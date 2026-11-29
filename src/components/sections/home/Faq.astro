@@ -1,0 +1,45 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+
+// content
+const faq = [
+    { 
+        title: "What technologies do I work with?",
+        text: "In AI/ML, I work with Python, PyTorch, LangGraph, Model Context Protocol (MCP), Qdrant, ChromaDB, and pgvector. For backend and distributed engineering, I specialize in Java 21, Spring Boot 3.5, Spring Security, FastAPI, PostgreSQL, Redis / Redis GEO, Apache Kafka, Docker, and Kubernetes."
+    },
+    { 
+        title: "What kind of projects do I build?",
+        text: "I build end-to-end AI applications and distributed backend architectures. Primary projects include Nutrify (an Indian food intelligence and nutrition platform), FlowInbox AI (an AI-native email workspace with hybrid RAG and Kubernetes self-healing), PRSense AI (a repository-aware PR code review platform using pgvector), HerRide (a real-time women-centric ride-hailing MVP using Redis GEO and Kafka), and an adaptive AI Mock Interview Coach using LangGraph."
+    },
+    { 
+        title: "What are my current engineering interests?",
+        text: "I am actively exploring deep learning model fine-tuning (LoRA, QLoRA, Supervised Fine-Tuning), stateful multi-agent systems with LangGraph, hybrid retrieval (dense vector embeddings combined with lexical search via Reciprocal Rank Fusion), and resilient event-driven microservices architectures."
+    },
+    { 
+        title: "What is my academic background?",
+        text: "I am a Computer Science & Engineering undergraduate specializing in Artificial Intelligence at GL Bajaj Institute of Technology and Management, Greater Noida (2023–2027), with core coursework in Data Structures & Algorithms, OOP, Database Management Systems, Operating Systems, and Artificial Intelligence."
+    },
+    { 
+        title: "Are you available for engineering roles or internships?",
+        text: "Yes! I am actively open to Software Engineering, Backend Engineering, and AI/ML Engineering internships and full-time roles. Feel free to reach out via email at ansh62949@gmail.com or connect with me on LinkedIn."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">FAQ</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                faq.map((q, index) => (
+                    <Dropdown title=`${index + 1}. ${q.title}` text={q.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />        
+    </div>
+</Container>

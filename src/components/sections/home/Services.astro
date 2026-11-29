@@ -1,0 +1,49 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const focusAreas = [
+    { 
+        title: "AI/ML & Deep Learning",
+        text: "Model experimentation, dataset contracts, and training workflows in Python and PyTorch. Practical experience with parameter-efficient fine-tuning (LoRA, QLoRA) and Supervised Fine-Tuning (SFT) notebooks for multimodal tasks, dataset contract validation, and inference workflows (applied in Nutrify)."
+    },
+    { 
+        title: "LLM Engineering & Agentic AI",
+        text: "Autonomous multi-agent orchestration and state machines using LangGraph StateGraph. Designing non-linear decision loops (Planner, Interviewer, Evaluator, Reflection, Coach), ReAct agent tool binding, and Model Context Protocol (MCP) integrations over stdio and HTTP/SSE (applied in FlowInbox AI & AI Mock Interview Coach)."
+    },
+    { 
+        title: "RAG & Retrieval Systems",
+        text: "Dual-engine hybrid retrieval pipelines combining high-dimensional dense vector embeddings with exact lexical search. Reciprocal Rank Fusion (RRF) merging Qdrant vector databases with PostgreSQL Full-Text Search (FTS), and cosine similarity search over 1536-dimensional code embeddings with pgvector HNSW indexing."
+    },
+    { 
+        title: "Backend & Distributed Systems",
+        text: "Scalable enterprise microservices and event-driven backends using Java 21, Spring Boot 3.5, and Python FastAPI. Event-driven streaming with Apache Kafka across decoupled topics, sub-second spatial proximity driver matching via Redis GEO (5km GEORADIUS), real-time STOMP WebSockets, and Spring Security with stateless JWT rotation (applied in HerRide & PRSense AI)."
+    },
+    { 
+        title: "Databases & Storage",
+        text: "Relational schema modeling and transactional integrity with PostgreSQL and MySQL, combined with high-dimensional vector storage using pgvector and Qdrant. Document storage and aggregations with MongoDB. In-memory caching with Redis."
+    },
+    { 
+        title: "Cloud, Deployment & CI/CD",
+        text: "Containerized service deployments using Docker and Docker Compose. Multi-service Kubernetes cluster orchestration with automated health probes and demonstrated pod self-healing recovery. Automated CI/CD pipelines via GitHub Actions building multi-architecture images pushed directly to GitHub Container Registry (GHCR)."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Engineering Focus</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                focusAreas.map((area, index) => (
+                    <Dropdown title=`${index + 1}. ${area.title}` text={area.text} />  
+                ))
+            }       
+        </Container>
+        <ContainerBottom />    
+    </div>
+</Container>

@@ -1,0 +1,55 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const experience = [
+    { 
+        title: "Software Development Intern",
+        place: "R.S. Infotech (Finngrow)",
+        period: "Jul. 2026 - Sep. 2026",
+        text: "Integrated React/Vite client with 9 Spring Boot JWT authentication endpoints (OTP, MPIN, login, token refresh, account lockout states). Developed 5-screen authentication journey with react-hook-form and zod validation, and built 4 financial ledger and reporting screens with TanStack Query caching and CSV export."
+    },
+    { 
+        title: "Distributed AI Systems Engineering",
+        place: "FlowInbox AI (Project)",
+        period: "2026",
+        text: "Engineered an AI-native email workspace with FastAPI, LangGraph StateGraph multi-agent workflows, Model Context Protocol (MCP) integrations, and dual-engine hybrid retrieval (Qdrant + PostgreSQL FTS via Reciprocal Rank Fusion). Deployed 5-service Kubernetes cluster demonstrating pod self-healing and automated CI/CD via GitHub Actions."
+    },
+    { 
+        title: "Repository-Aware Code Review Platform",
+        place: "PRSense AI (Project)",
+        period: "2026",
+        text: "Built a decoupled code review platform coupling a Java Spring Boot orchestrator with a FastAPI analysis pipeline. Embedded codebases into 1536-dimensional vectors with pgvector HNSW indexing, running concurrent LangGraph audit agents (security, style, architecture, tests) in under 30 seconds."
+    },
+    { 
+        title: "Real-Time Mobility & Spatial Indexing",
+        place: "HerRide (Startup MVP Concept)",
+        period: "2026",
+        text: "Developed a safety-first ride-hailing backend using Java 21, Spring Boot 3.5, Redis GEO (5km GEORADIUS radial driver matching), Apache Kafka (4 decoupled topics for dispatch and SOS alarms), and STOMP WebSockets for live location updates and chat."
+    },
+    { 
+        title: "Indian Food Intelligence & Nutrition Research",
+        place: "Nutrify Platform",
+        period: "2026",
+        text: "Architected a food intelligence application combining React frontend, FastAPI backend, ICMR-NIN IFCT 2017 taxonomy records, deterministic nutrient scaling, and user correction workflows. Built research notebooks for PyTorch, LoRA, and QLoRA fine-tuning with 62 passing CPU tests."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Engineering Journey &amp; Experience</Heading>
+    <div class="flex flex-col gap-4">  
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                experience.map((i) => (
+                    <ResumeDropdown title={i.title} place={i.place} period={i.period} text={i.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>
