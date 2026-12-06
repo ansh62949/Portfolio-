@@ -73,11 +73,12 @@ To maintain strict engineering credibility, the project explicitly differentiate
 - **Mock demonstration workflow:** the default adapter returns a fixed sample meal and does not perform image recognition.
 - **Backend API:** FastAPI endpoints provide health diagnostics, taxonomy search, nutrition lookup, mock analysis and correction.
 
-### Partially Implemented / Experimental / Future Roadmap
-- **Real-Image Multi-Dish Recognition:** Reliable segmentation and identification from arbitrary unconstrained real-world meal photographs remains in active research and development.
-- **Real Portion Estimation:** Reliable volumetric portion estimation from 2D smartphone photographs is under experimental modeling.
-- **Pretrained LISA, SAM 2, and CLIP Integrations:** Upstream model architectures (LISA, SAM, SAM 2, CLIP, and Qwen vision) are retained in experimental branches and research notebooks, but are not yet bundled into an end-to-end production inference pipeline.
-- **Persistent User History:** Database persistence for user meal histories and tracking over time is planned for future product releases.
+### Current Runtime and Evaluation Limitations
+- **Demo behavior:** The default vision adapter returns a fixed sample meal; it does not recognize uploaded images.
+- **Model integration:** The fine-tuned Qwen2.5-VL experiment is separate from the application and is not integrated into its runtime.
+- **Evaluation scope:** The experiment used a 125-image, 40-class holdout, keyword-derived labels from recipe titles, single-dish thumbnails, and one seed.
+- **What the results establish:** The reported holdout scores do not establish multi-dish recognition or portion-estimation accuracy on real meal photographs.
+- **Future work:** Reliable real-image recognition, portion estimation, and persistent user meal history are not implemented in the current application.
 
 ---
 
