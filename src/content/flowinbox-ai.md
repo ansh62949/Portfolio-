@@ -11,16 +11,14 @@ imageThree: "./images/flowinbox-ai/3.png"
 imageFour: "./images/flowinbox-ai/4.jpg"
 liveSite: "https://flow-inbox.vercel.app"
 github: "https://github.com/ansh62949/FlowInbox"
-description: "An AI-native workspace where autonomous LangGraph agents and users collaborate on email triage, calendar scheduling, and workflow automation with hybrid RAG and Kubernetes self-healing infra."
+description: "An AI-assisted email workspace using LangGraph workflows for email analysis, hybrid retrieval, reply drafting and human-approved email and calendar actions."
 isFeatured: true
 isDraft: false
 ---
 
 ## Overview
 
-**FlowInbox AI** is an AI-native workspace where people, teams, and autonomous AI agents collaborate together on email communications, thread triage, calendar scheduling, and workflow automation. 
-
-Rather than treating AI as a superficial autocomplete plugin, FlowInbox integrates autonomous multi-agent state machines with production-grade backend infrastructure: asynchronous FastAPI microservices, Reciprocal Rank Fusion hybrid retrieval, enterprise Model Context Protocol (MCP) tool integration, and resilient Kubernetes orchestration.
+**FlowInbox AI** is an AI-assisted email workspace that uses LangGraph workflows to analyze email threads, retrieve relevant context and prepare replies. Consequential actions are gated by human approval.
 
 ---
 
@@ -42,7 +40,7 @@ Knowledge workers spend hours every day managing fragmented communication channe
                       |       (Tailwind CSS, Nginx Proxy)     |
                       +---------------------------------------+
                                           |
-                                          v (HTTP / REST / SSE)
+                                          v (HTTP / REST)
                       +---------------------------------------+
                       |         FastAPI Async Backend         |
                       |   (LangGraph Agent, Async SQLAlchemy) |
@@ -58,10 +56,10 @@ Knowledge workers spend hours every day managing fragmented communication channe
 
 The system coordinates five core components:
 1. **React 18 + Vite Frontend:** Responsive interface with dual access modes (Live OAuth 2.0 and pre-populated 1-click Evaluator Demo mode).
-2. **FastAPI Async Backend:** High-throughput asynchronous API handling background sync, OAuth token encryption, and SSE streaming.
+2. **FastAPI Async Backend:** Asynchronous API handling background sync, OAuth token workflows and review requests.
 3. **LangGraph StateGraph Engine:** Stateful agent workflows orchestrating thread analysis, sentiment classification, and response drafting.
-4. **Hybrid RAG Storage:** Dual-engine retrieval combining Qdrant dense vector embeddings with PostgreSQL Full-Text Search (FTS).
-5. **Model Context Protocol (MCP):** Stdio and HTTP/SSE endpoints exposing inbox tools to Claude Desktop and Cursor IDE.
+4. **Hybrid RAG Storage:** Dense Qdrant retrieval combined with PostgreSQL `ILIKE` keyword search.
+5. **Model Context Protocol (MCP):** HTTP and stdio tool transport exposing inbox tools to external MCP clients.
 
 ---
 
@@ -70,7 +68,7 @@ The system coordinates five core components:
 ### 1. Dual-Engine Hybrid RAG with Reciprocal Rank Fusion (RRF)
 Email context retrieval merges two complementary paradigms:
 - **Dense Vector Search (Qdrant):** Captures semantic intent and topical similarity across email conversations.
-- **Lexical Keyword Search (PostgreSQL FTS):** Ensures exact matches on critical entities, order numbers, names, and technical terminology.
+- **Lexical Keyword Search (PostgreSQL ILIKE):** Ensures exact and partial text matches on critical entities, names and terminology.
 - **Reciprocal Rank Fusion:** Scores from both retrieval engines are merged into a unified relevance rank before prompting the LLM, eliminating hallucinations while ensuring precision.
 
 ### 2. Human-in-the-Loop Safety Gate
@@ -80,7 +78,7 @@ FlowInbox enforces strict safety boundaries:
 - No outbound email or calendar invite is dispatched without verified human authorization in the UI.
 
 ### 3. Model Context Protocol (MCP) Tool Exposure
-FlowInbox implements the Model Context Protocol (MCP), providing standardized stdio and HTTP/SSE interfaces. This allows external AI clients—such as **Claude Desktop** and **Cursor**—to securely invoke FlowInbox tools:
+FlowInbox implements the Model Context Protocol (MCP) over HTTP and stdio transports. This allows external AI clients—such as **Claude Desktop** and **Cursor**—to invoke FlowInbox tools:
 - `search_inbox`
 - `summarize_thread`
 - `stage_email_draft`

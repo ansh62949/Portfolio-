@@ -3,7 +3,7 @@ title: "PRSense AI"
 slug: "prsense-ai"
 client: "Repository-Aware AI Code Review Platform"
 category: "AI & Backend Engineering"
-services: "Java 21, Spring Boot, FastAPI, LangGraph, pgvector, PostgreSQL"
+services: "Spring Boot, FastAPI, LangGraph, pgvector, PostgreSQL"
 year: "2026"
 featuredImage: "./images/prsense-ai/1.jpg"
 imageTwo: "./images/prsense-ai/2.jpg"
@@ -11,16 +11,14 @@ imageThree: "./images/prsense-ai/3.jpg"
 imageFour: "./images/prsense-ai/4.jpg"
 liveSite: "https://prsense-ai.vercel.app/"
 github: "https://github.com/ansh62949/prsense-ai"
-description: "A repository-aware pull request review platform combining a Java Spring Boot orchestrator, FastAPI AI pipeline, pgvector semantic search, and LangGraph multi-agent auditing."
+description: "A pull-request review application that combines a Spring Boot orchestration service with a FastAPI analysis service using LangGraph and repository context stored in PostgreSQL/pgvector."
 isFeatured: true
 isDraft: false
 ---
 
 ## Overview
 
-**PRSense AI** is a repository-aware automated code review platform designed to perform static codebase analysis, repository semantic search, and contextual pull request audits.
-
-Conventional AI code review tools analyze pull request diffs in complete isolation, blindly checking syntax without understanding project architecture, existing utility libraries, internal conventions, or design patterns. PRSense solves this by indexing the entire repository into a high-dimensional vector space (`pgvector`) and executing specialized LangGraph audit agents grounded in actual codebase context.
+**PRSense AI** is a pull-request review application that combines a Spring Boot orchestration service with a Python FastAPI analysis service. The analysis workflow uses LangGraph and repository context retrieved from PostgreSQL/pgvector.
 
 ---
 
@@ -60,7 +58,7 @@ React 18 Frontend             GitHub PR Webhook
 
 The system operates on an intentionally decoupled architecture:
 1. **Spring Boot Orchestrator (Java 21):** Handles GitHub webhook verification, user authentication via Spring Security with stateless JWTs, repository linkage, review record persistence, and client API routing.
-2. **FastAPI Analysis Service (Python 3.11):** Asynchronously clones repository versions, token-chunks source code, embeds chunks into 1536-dimensional vectors, and executes LangGraph review workflows using `BackgroundTasks`.
+2. **FastAPI Analysis Service (Python):** Clones repository versions, prepares code context, stores embeddings and executes LangGraph review workflows.
 3. **PostgreSQL + pgvector:** Stores core business entities (repositories, PR records, findings) while storing chunk embeddings and style guidelines indexed with HNSW for fast cosine similarity search.
 
 ---
@@ -71,7 +69,7 @@ The system operates on an intentionally decoupled architecture:
 When a repository is registered:
 - The analysis service clones the codebase locally into a temporary workspace.
 - A language-aware code parser breaks files into structural, token-bounded chunks preserving class and function boundaries.
-- Text chunks are converted into 1536-dimensional embeddings and stored in `memory_documents` with an HNSW cosine similarity index.
+- Text chunks are converted into embeddings and stored for semantic retrieval alongside repository and review records.
 - The temporary clone is cleanly torn down, leaving an indexed semantic search database ready for retrieval-augmented audits.
 
 ### 2. Context-Aware Pull Request Review Flow
@@ -87,8 +85,10 @@ When a GitHub Pull Request event fires:
 
 ---
 
-## Intentional Engineering Trade-Offs
+## Integration and Current Qualifications
 
-- **Direct HTTP with Asynchronous Callbacks:** Rather than introducing a heavy message queue (such as RabbitMQ or Kafka) for this specific application, PRSense utilizes direct HTTP communication with FastAPI `BackgroundTasks` and completion webhooks. This trade-off significantly reduces operational overhead and infrastructure hosting costs for small and medium-sized workloads.
-- **Unified Relational & Vector Storage:** Storing relational metadata and vector embeddings within the same PostgreSQL instance (via `pgvector`) eliminates the operational burden of synchronizing external vector databases with transactional records.
-- **Sub-30-Second Latency:** Context retrieval and parallel agent audit execution allow complete pull request reviews to conclude in under 30 seconds.
+- Spring Boot handles application APIs, webhook intake and persistence.
+- FastAPI runs the LangGraph review workflow.
+- Services communicate through direct HTTP requests and callbacks rather than a durable message queue.
+- GitHub webhook signature verification is not implemented in the reviewed controller. Production webhook traffic should not be sent to this endpoint without verification and callback protection.
+- UI token/cost indicators are not authoritative measured usage metrics.

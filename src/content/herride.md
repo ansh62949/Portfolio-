@@ -3,7 +3,7 @@ title: "HerRide"
 slug: "herride"
 client: "Real-Time Women-Centric Ride-Hailing Platform"
 category: "Backend & Distributed Systems"
-services: "Java 21, Spring Boot 3.5, Apache Kafka, Redis GEO, PostgreSQL 16, STOMP"
+services: "Java 21, Spring Boot, Apache Kafka, Redis GEO, PostgreSQL, React"
 year: "2026"
 featuredImage: "./images/herride/1.jpg"
 imageTwo: "./images/herride/2.jpg"
@@ -11,16 +11,14 @@ imageThree: "./images/herride/3.jpg"
 imageFour: "./images/herride/4.jpg"
 liveSite: "https://herride-six.vercel.app/"
 github: "https://github.com/ansh62949/Herride"
-description: "A safety-first ride-hailing MVP connecting verified female drivers with passengers, powered by Redis GEO driver matching, Kafka event streaming, and STOMP WebSockets."
+description: "A women-focused ride-hailing MVP with trip management, Redis GEO driver discovery, safety workflows, Kafka event processing and an admin dispatch interface."
 isFeatured: true
 isDraft: false
 ---
 
 ## Overview
 
-**HerRide** is a safety-first mobility startup MVP concept and real-time ride-hailing platform engineered exclusively for women in India. The platform addresses urban transportation safety by connecting female passengers with verified female drivers, backed by real-time spatial proximity matching, emergency SOS telemetry pipelines, and command-center GPS shielding.
-
-To deliver real-time responsiveness without blocking critical request threads, HerRide is built on a distributed backend architecture combining **Java 21**, **Spring Boot 3.5**, **Redis 7 GEO spatial indexing**, **Apache Kafka 3.x event streams**, and **STOMP WebSockets**.
+**HerRide** is a ride-hailing MVP focused on women riders, with trip management, driver discovery, safety workflows and an admin dispatch interface. The backend uses Java 21, Spring Boot, PostgreSQL, Redis GEO, Apache Kafka and STOMP messaging.
 
 ---
 
@@ -44,7 +42,7 @@ Women across Indian urban centers face persistent safety anxieties during daily 
                          |
                          v (HTTPS REST / WSS STOMP)
 +----------------------------------------------------------------+
-|                   Spring Boot 3.5 Core Gateway                  |
+|                    Spring Boot Core Gateway                      |
 |     Spring Security (JWT) · Trip Service · Safety Service      |
 +----------------------------------------------------------------+
              /                     |                    \
