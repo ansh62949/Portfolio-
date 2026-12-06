@@ -1,0 +1,49 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Dropdown from "../../elements/Dropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const focusAreas = [
+    { 
+        title: "AI/ML & Deep Learning",
+        text: "Model experimentation, dataset contracts, and training workflows in Python and PyTorch. Practical experience with parameter-efficient fine-tuning (LoRA, QLoRA) and Supervised Fine-Tuning (SFT) notebooks for multimodal tasks, dataset contract validation, and inference workflows (applied in Nutrify)."
+    },
+    { 
+        title: "LLM Engineering & Agentic AI",
+        text: "Agentic orchestration using LangGraph workflows, structured evaluation loops, ReAct-style tool calls and Model Context Protocol integrations. Applied across FlowInbox AI and AI Mock Interview Coach."
+    },
+    { 
+        title: "RAG & Retrieval Systems",
+        text: "Hybrid retrieval pipelines combining dense vector search with lexical matching. Reciprocal Rank Fusion merges Qdrant results with PostgreSQL keyword search, while pgvector supports repository-context retrieval."
+    },
+    { 
+        title: "Backend & Distributed Systems",
+        text: "Backend systems using Java 21, Spring Boot and Python FastAPI. Event-driven processing with Apache Kafka, spatial driver discovery with Redis GEO, PostgreSQL/pgvector storage and JWT-based REST authentication."
+    },
+    { 
+        title: "Databases & Storage",
+        text: "Relational schema modeling and transactional integrity with PostgreSQL and MySQL, combined with high-dimensional vector storage using pgvector and Qdrant. Document storage and aggregations with MongoDB. In-memory caching with Redis."
+    },
+    { 
+        title: "Cloud, Deployment & CI/CD",
+        text: "Containerized service deployments using Docker and Docker Compose. Multi-service Kubernetes cluster orchestration with automated health probes and demonstrated pod self-healing recovery. Automated CI/CD pipelines via GitHub Actions building multi-architecture images pushed directly to GitHub Container Registry (GHCR)."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Engineering Focus</Heading>
+    <div class="flex flex-col gap-4">
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                focusAreas.map((area, index) => (
+                    <Dropdown title=`${index + 1}. ${area.title}` text={area.text} />  
+                ))
+            }       
+        </Container>
+        <ContainerBottom />    
+    </div>
+</Container>

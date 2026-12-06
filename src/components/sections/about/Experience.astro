@@ -1,0 +1,55 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import ResumeDropdown from "../../elements/ResumeDropdown.astro";
+import ContainerBottom from "../../elements/ContainerBottom.astro";
+
+// content
+const experience = [
+    { 
+        title: "Software Development Intern",
+        place: "R.S. Infotech (Finngrow)",
+        period: "Jul. 2026 - Sep. 2026",
+        text: "Integrated React/Vite client with 9 Spring Boot JWT authentication endpoints (OTP, MPIN, login, token refresh, account lockout states). Developed 5-screen authentication journey with react-hook-form and zod validation, and built 4 financial ledger and reporting screens with TanStack Query caching and CSV export."
+    },
+    { 
+        title: "Distributed AI Systems Engineering",
+        place: "FlowInbox AI (Project)",
+        period: "2026",
+        text: "Engineered an AI-assisted email workspace with FastAPI, LangGraph workflows, MCP integrations and hybrid retrieval combining Qdrant dense search with PostgreSQL ILIKE keyword search via Reciprocal Rank Fusion. Added human approval for consequential email and calendar actions."
+    },
+    { 
+        title: "Repository-Aware Code Review Platform",
+        place: "PRSense AI (Project)",
+        period: "2026",
+        text: "Built a repository-aware code review platform coupling a Spring Boot orchestrator with a FastAPI analysis pipeline. Used PostgreSQL/pgvector retrieval and LangGraph review stages with core and conditional specialist agents."
+    },
+    { 
+        title: "Real-Time Mobility & Spatial Indexing",
+        place: "HerRide (Startup MVP Concept)",
+        period: "2026",
+        text: "Developed a women-focused ride-hailing MVP using Java 21, Spring Boot, Redis GEO driver discovery, PostgreSQL trip workflows, Apache Kafka event processing and STOMP messaging."
+    },
+    { 
+        title: "Indian Food Intelligence & Nutrition Research",
+        place: "Nutrify Platform",
+        period: "2026",
+        text: "Built an Indian-food nutrition application combining a React frontend, FastAPI backend, 72-dish taxonomy, IFCT-based nutrient records and deterministic portion recalculation. Separate research workflows cover PyTorch, PEFT, LoRA and QLoRA fine-tuning."
+    },
+]
+---
+
+<Container variant={'md'}>
+    <Heading tagName="h2" tagSize="h2" class="text-center">Engineering Journey &amp; Experience</Heading>
+    <div class="flex flex-col gap-4">  
+        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+            {
+                experience.map((i) => (
+                    <ResumeDropdown title={i.title} place={i.place} period={i.period} text={i.text} />
+                ))
+            }
+        </Container>
+        <ContainerBottom />
+    </div>
+</Container>

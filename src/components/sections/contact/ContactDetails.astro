@@ -1,0 +1,19 @@
+---
+// components
+import Container from "../../elements/Container.astro"
+import ContactItem from "./ContactItem.astro"
+
+const contacts = [
+    { title: "Email", contact: "ansh62949@gmail.com", href: "mailto:ansh62949@gmail.com" },
+    { title: "GitHub", contact: "github.com/ansh62949", href: "https://github.com/ansh62949" },
+    { title: "LinkedIn", contact: "linkedin.com/in/anshpathak", href: "https://www.linkedin.com/in/anshpathak/" },
+    { title: "LeetCode", contact: "leetcode.com/u/ansh62949", href: "https://leetcode.com/u/ansh62949/" }
+]
+---
+<Container variant={'md'}>
+    <div class="grid md:grid-cols-2 grid-cols-1 gap-8 text-base-900 w-full">
+        {contacts.map((item) => (
+            <ContactItem title={item.title} contact={item.contact} href={item.href} />
+        ))}
+    </div>
+</Container>

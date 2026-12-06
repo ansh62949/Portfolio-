@@ -1,0 +1,30 @@
+---
+// components
+import Container from "../../elements/Container.astro";
+import Heading from "../../elements/Heading.astro";
+import Text from "../../elements/Text.astro";
+import ImageContainer from "../../elements/ImageContainer.astro";
+
+// assets
+import anshProfile from "../../../assets/images/ansh-profile.jpg";
+---
+
+<Container variant={'xl'}>
+    <Heading tagName="h1" tagSize="h1" class="text-center">About Ansh</Heading>
+    <div class="flex md:flex-row flex-col gap-16 md:items-center">
+        <div class="flex-1 flex flex-col gap-7">
+            <Text variant={'xl'} class="text-base-900">
+                I build practical AI/ML applications and resilient backend systems, specializing in deep learning, agentic AI, and distributed architectures.
+            </Text>
+            <Text variant={'sm'} class="text-base-900">
+                I am currently pursuing my B.Tech in Computer Science and Engineering (Artificial Intelligence) at GL Bajaj Institute of Technology and Management (2023–2027). My focus is on engineering production-oriented systems that connect deep learning research with robust backend infrastructure.
+            </Text>
+            <Text variant={'sm'} class="text-base-900">
+                My technical foundation spans Java 21 and Spring Boot for backend systems, Python and FastAPI for AI services, PostgreSQL/pgvector and Qdrant for retrieval, Apache Kafka and Redis GEO for distributed workflows, and PyTorch/LangGraph for model and agent experimentation. I focus on practical implementation, measurable evaluation and honest documentation of current limitations.
+            </Text>
+        </div>
+        <div class="flex-1 md:h-[500px] w-full">
+            <ImageContainer src={anshProfile} alt="Ansh Pathak"/>
+        </div>
+    </div>
+</Container>
