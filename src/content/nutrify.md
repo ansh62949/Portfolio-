@@ -3,7 +3,7 @@ title: "Nutrify"
 slug: "nutrify"
 client: "Indian Food Intelligence & Nutrition Estimation"
 category: "AI/ML & Deep Learning"
-services: "FastAPI, React, PyTorch, LoRA, QLoRA, SFT, IFCT 2017"
+services: "FastAPI, React, PyTorch, Transformers, PEFT, QLoRA, IFCT 2017"
 year: "2026"
 featuredImage: "./images/nutrify/1.jpg"
 imageTwo: "./images/nutrify/2.jpg"
@@ -11,16 +11,14 @@ imageThree: "./images/nutrify/3.jpg"
 imageFour: "./images/nutrify/4.jpg"
 liveSite: null
 github: "https://github.com/ansh62949/Nutrify"
-description: "An Indian Food Intelligence & Nutrition Estimation Platform being developed to analyze photographs of Indian meals, recognize multiple dishes, estimate portions, and calculate nutrition using a structured food taxonomy."
+description: "An Indian-food nutrition application with a React frontend and FastAPI backend, combining a 72-dish Indian-food taxonomy with IFCT-based nutrition records, portion correction, and reproducible model experimentation."
 isFeatured: true
 isDraft: false
 ---
 
 ## Overview
 
-Nutrify is a software engineering and applied machine learning project being built toward an **Indian Food Intelligence & Nutrition Estimation Platform**. The product goal is a web platform that helps users understand the nutritional breakdown of diverse, multi-dish Indian meals directly from meal photographs.
-
-Indian cuisine presents distinct computer vision and nutritional challenges: a single plate often contains multiple concurrent dishes (curries, dal, breads, rice, chutneys), sauces blend together, and traditional recipes lack standardized portion sizing. Nutrify couples meal image analysis with structured nutritional records and interactive user correction loops.
+Nutrify is an Indian-food nutrition application with a React frontend and FastAPI backend. It combines a 72-dish Indian-food taxonomy with IFCT-based nutrition records, portion editing and recalculation. The default demo mode uses a mock vision adapter; the fine-tuned Qwen experiment is separate from the application runtime.
 
 ---
 
@@ -68,15 +66,12 @@ The application cleanly decouples deterministic nutrition calculations from expe
 
 To maintain strict engineering credibility, the project explicitly differentiates verified, working code from planned experimental stages:
 
-### Currently Implemented & Verified
-- **Frontend Application:** React 18 and Vite client with meal analysis screens, food search, and interactive correction workflows.
-- **Backend API:** FastAPI REST service with Pydantic schema validation, structured error handling, and health diagnostics.
-- **Indian Food Taxonomy:** Structured categorization of Indian food items with ICMR-NIN IFCT 2017 nutrient mappings.
-- **Deterministic Nutrition Engine:** Accurate, quantity-scaled nutritional calculations based on verified records.
-- **Correction & Recalculation Flow:** Endpoint and UI state management allowing instant user overrides.
-- **Local Lexical Retrieval:** Fast in-memory search for food records and taxonomy navigation.
-- **Configurable Model Adapter Architecture:** Interface abstractions supporting mock, remote, and local execution modes.
-- **Mock Demonstration Workflow:** Fully testable application loop returning simulated meal fixtures.
+### Currently Implemented
+- **Nutrition calculation:** calculates energy and macronutrients from per-100 g food records scaled by the selected portion weight.
+- **Correction workflow:** the `/correct` API accepts dish and weight edits and recalculates meal totals.
+- **Indian Food Taxonomy:** includes a structured 72-dish taxonomy and IFCT-based nutrition mappings.
+- **Mock demonstration workflow:** the default adapter returns a fixed sample meal and does not perform image recognition.
+- **Backend API:** FastAPI endpoints provide health diagnostics, taxonomy search, nutrition lookup, mock analysis and correction.
 
 ### Partially Implemented / Experimental / Future Roadmap
 - **Real-Image Multi-Dish Recognition:** Reliable segmentation and identification from arbitrary unconstrained real-world meal photographs remains in active research and development.
@@ -102,3 +97,9 @@ The CPU test suite covers the entire core backend and data validation pipelines:
 - **62 Core CPU Tests Passed:** Unit tests validating taxonomy search, nutrient arithmetic, and adapter contracts.
 - **10 Backend API Tests Passed:** Comprehensive endpoint testing covering `/health`, `/taxonomy/foods`, `/nutrition/lookup`, `/analyze`, and `/correct`.
 - **Manifest & Notebook Validators:** Python utilities verifying training YAML configurations, notebook cell syntax, and split manifest integrity.
+
+### Model Experiment Results
+
+- Fine-tuned `Qwen2.5-VL-3B-Instruct` using 4-bit NF4 QLoRA, PEFT and LoRA on a Tesla T4.
+- On a 125-image, 40-class holdout, constrained-decoding accuracy increased from **29.6% to 56.0%** after fine-tuning; a CLIP linear probe reached **66.4%**.
+- The holdout labels were keyword-derived from recipe titles and used single-dish thumbnails with one seed. These results do not establish multi-dish or portion-estimation accuracy on real meal photographs.
