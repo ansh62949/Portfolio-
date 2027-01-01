@@ -1,16 +1,18 @@
 ---
+// layout
 import Layout from "../layouts/Layout.astro";
-import {Image} from "astro:assets";
-import profile from "../assets/images/ansh-profile.jpg";
-import {skills,achievements} from "../data/portfolio.js";
+
+// components
+import Intro from "../components/sections/about/Intro.astro";
+import Experience from "../components/sections/about/Experience.astro";
+import Education from "../components/sections/about/Education.astro";
 ---
-<Layout title="About" description="Ansh Pathak — final-year CS (AI) student, internship experience, engineering skills, and achievements.">
- <section class="about-hero"><div><h1>About me</h1><p>I’m Ansh, a final-year B.Tech Computer Science (Artificial Intelligence) student at GL Bajaj Institute of Technology and Management, Greater Noida (2023–2027).</p><p>I build practical LLM applications and backend services, with an interest in local inference, retrieval, agent workflows, distributed systems and model fine-tuning. I care about measuring results and documenting what a system cannot do.</p><div class="actions"><a class="primary-button" href="/Ansh_Pathak_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">AI resume ↗</a><a class="secondary-button" href="/Ansh_Pathak_Backend_Resume.pdf" target="_blank" rel="noopener noreferrer">Backend resume ↗</a></div></div><Image src={profile} alt="Ansh Pathak" width={560} /></section>
- <section class="about-section"><h2>Professional experience</h2><article><h3>Software Development Intern · R.S. Infotech (FinGrow)</h3><p>July – September 2026</p><ul><li>Integrated nine Spring Boot REST authentication endpoints with React.</li><li>Built a five-screen authentication flow with React Hook Form and Zod; handled token and account-lockout states.</li><li>Developed four ledger and reporting screens using TanStack Query.</li><li>Implemented CSV export and reporting loading/error states; some screens used mock API data during development.</li></ul></article></section>
- <section class="about-section"><h2>Education</h2><article><h3>GL Bajaj Institute of Technology and Management</h3><p>B.Tech Computer Science (Artificial Intelligence) · Sep 2023 – May 2027</p></article></section>
- <section class="about-section"><h2>Skills</h2>{skills.map(s=><article><h3>{s.title}</h3><p>{s.items.join(" · ")}</p></article>)}</section>
- <section class="about-section"><h2>Achievements &amp; certifications</h2>{achievements.map(([title,detail])=><article><h3>{title}</h3><p>{detail}</p></article>)}</section>
+
+<Layout 
+    title="About Ansh Pathak"
+    description="About Ansh Pathak — B.Tech CSE (Artificial Intelligence) at GL Bajaj, engineering journey, technical focus, and verified achievements."
+>
+    <Intro />
+    <Experience />
+    <Education />
 </Layout>
-<style>
- .about-hero {display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;} h1{font-size:clamp(2.8rem,6vw,4.5rem);font-weight:700;letter-spacing:-.06em;} h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:650;letter-spacing:-.03em;margin-bottom:1rem;} h3{font-size:1.05rem;font-weight:650;} p,li{color:var(--muted);line-height:1.7;} p{margin:.7rem 0;} .about-hero img{width:100%;max-width:380px;height:auto;border:1px solid var(--line);border-radius:8px;} .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;} article{border-top:1px solid var(--line);padding:1rem 0;} ul{list-style:disc;padding-left:1.15rem;} @media(max-width:700px){.about-hero{grid-template-columns:1fr;}}
-</style>

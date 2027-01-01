@@ -1,27 +1,59 @@
 ---
-const links = [
-  { title:"Home", href:"/" },
-  { title:"Projects", href:"/works" },
-  { title:"About", href:"/about" },
-  { title:"Contact", href:"/contact" }
-];
-const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+// components
+import Link from "../elements/Link.astro";
+
+// links
+const navLinks = [
+    { title: "Home", href: "/" },
+    { title: "Works", href: "/works" },
+    { title: "About", href: "/about" },
+    { title: "Contact", href: "/contact" }
+]
 ---
-<header class="site-header">
-  <nav aria-label="Main navigation" class="nav-inner">
-    <a class="wordmark" href="/">Ansh<span>.</span></a>
-    <ul>
-      {links.map((link) => <li><a href={link.href} aria-current={(link.href === "/" ? current === "/" : current === link.href || current.startsWith(link.href + "/")) ? "page" : undefined}>{link.title}</a></li>)}
+
+<nav class="flex justify-end py-8 fixed top-0 right-6 left-0 z-50">
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex gap-8">
+        {
+            navLinks.map((link, index) => (
+                <li>
+                    <Link href={link.href} variant={'nav'}>{index + 1}. {link.title}</Link>
+                </li>
+            ))
+        }
     </ul>
-    <a class="nav-contact" href="https://github.com/ansh62949" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </nav>
-</header>
-<style>
-  .site-header { position:sticky; top:0; z-index:50; background:#101113f5; border-bottom:1px solid var(--line); }
-  .nav-inner { max-width:1120px; margin:auto; padding:1.1rem 1.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  .wordmark { font-size:1.35rem; font-weight:750; letter-spacing:-.06em; } .wordmark span { color:var(--accent); }
-  ul { display:flex; list-style:none; gap:clamp(.8rem,2.5vw,2rem); align-items:center; font-size:.9rem; color:var(--muted); } a[aria-current="page"] { color:var(--accent); }
-  .nav-contact { color:var(--muted); font-size:.88rem; }
-  @media(max-width:550px) { .nav-inner { flex-wrap:wrap; padding:.85rem 1rem; gap:.7rem; } .nav-contact { display:none; } ul { gap:.85rem; font-size:.82rem; } }
-  @media(max-width:340px) { .nav-inner { justify-content:flex-start; } ul { flex-wrap:wrap; } }
-</style>
+    <!-- Mobile Nav -->
+    <div class="md:hidden">
+        <button id="open-nav" aria-label="Open Navigation">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="#ffffff" d="m9.5 16.5l7-4.5l-7-4.5v9ZM12 22q-2.075 0-3.9-.788t-3.175-2.137q-1.35-1.35-2.137-3.175T2 12q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 2q2.075 0 3.9.788t3.175 2.137q1.35 1.35 2.138 3.175T22 12q0 2.075-.788 3.9t-2.137 3.175q-1.35 1.35-3.175 2.138T12 22Zm0-2q3.35 0 5.675-2.325T20 12q0-3.35-2.325-5.675T12 4Q8.65 4 6.325 6.325T4 12q0 3.35 2.325 5.675T12 20Zm0-8Z"/></svg>
+        </button>
+        <div class="hidden fixed inset-0 bg-base-100 z-50" id="mobile-nav">
+            <div class="flex flex-col items-center justify-center h-full">
+                <button id="close-nav" aria-label="Close Navigation" class="absolute top-6 right-6 text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="#ffffff" d="M9 16h2V8H9v8Zm4 0h2V8h-2v8Zm-1 6q-2.075 0-3.9-.788t-3.175-2.137q-1.35-1.35-2.137-3.175T2 12q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 2q2.075 0 3.9.788t3.175 2.137q1.35 1.35 2.138 3.175T22 12q0 2.075-.788 3.9t-2.137 3.175q-1.35 1.35-3.175 2.138T12 22Zm0-2q3.35 0 5.675-2.325T20 12q0-3.35-2.325-5.675T12 4Q8.65 4 6.325 6.325T4 12q0 3.35 2.325 5.675T12 20Zm0-8Z"/></svg>
+                </button>
+                <ul class="flex flex-col p-6 gap-5 md:hidden text-center">
+                    {
+                        navLinks.map((link) => (
+                            <li><Link href={link.href} variant={'nav'}>{link.title}</Link></li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const mobileNav = document.querySelector('#mobile-nav') as HTMLUListElement;
+    const openBtn = document.querySelector('#open-nav') as HTMLButtonElement;
+    const closeBtn = document.querySelector('#close-nav') as HTMLButtonElement;
+
+    openBtn.addEventListener("click", () => {
+        mobileNav.classList.remove('hidden');
+    })
+
+    closeBtn.addEventListener("click", () => {
+        mobileNav.classList.add('hidden');
+    })
+</script>

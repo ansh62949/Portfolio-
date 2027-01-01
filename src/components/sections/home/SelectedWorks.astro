@@ -7,8 +7,9 @@ import Link from "../../elements/Link.astro";
 
 // content collections
 import { getCollection } from "astro:content";
-const works = await getCollection("works");
-const featuredWorks = works.filter(work => work.data.isFeatured === true);
+import { featuredSlugs, sortProjects } from "../../../data/portfolio.js";
+const works = await getCollection("works", ({ data }) => !data.isDraft);
+const featuredWorks = sortProjects(works.filter(work => featuredSlugs.includes(work.data.slug)));
 ---
 
 <Container variant={'lg'} class="items-center" id="selected-works">

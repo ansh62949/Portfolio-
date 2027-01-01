@@ -5,7 +5,8 @@ import Work from "../../elements/Work.astro";
 
 // content collections
 import { getCollection } from "astro:content";
-const works = await getCollection("works");
+import { sortProjects } from "../../../data/portfolio.js";
+const works = sortProjects(await getCollection("works", ({ data }) => !data.isDraft));
 ---
 
 <Container variant={'lg'}>

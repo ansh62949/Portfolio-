@@ -1,20 +1,58 @@
 ---
-const year = new Date().getFullYear();
+// components
+import Container from "../elements/Container.astro";
+import Heading from "../elements/Heading.astro";
+import Text from "../elements/Text.astro";
+import Link from "../elements/Link.astro";
+
+// links
+const socials = [
+    { title: "LinkedIn", href: "https://www.linkedin.com/in/anshpathak/" },
+    { title: "GitHub", href: "https://github.com/ansh62949" },
+    { title: "LeetCode", href: "https://leetcode.com/u/ansh62949/" },
+    { title: "Email", href: "mailto:ansh62949@gmail.com" }
+];
+
+const navigation = [
+    { title: "Home", href: "/" },
+    { title: "Works", href: "/works" },
+    { title: "About", href: "/about" },
+    { title: "Contact", href: "/contact" }
+]
 ---
-<footer>
-  <div class="footer-inner">
-    <div><strong>Ansh Pathak</strong><p>AI Engineer (Fresher) · Greater Noida, India</p></div>
-    <div class="footer-links">
-      <a href="https://github.com/ansh62949" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/anshpathak/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://leetcode.com/u/ansh62949/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-      <a href="mailto:ansh62949@gmail.com">Email</a>
+
+<Container variant={'xl'} class="mt-32 pb-8">
+    <div class="flex flex-col gap-10 md:flex-row">
+        <div class="flex-1 md:text-left text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Socials</Heading>
+            <ul class="flex flex-col gap-2">
+                {
+                    socials.map((social) => (
+                        <li>
+                            <Link 
+                                variant={'nav'} 
+                                href={social.href}
+                                target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                            >
+                                {social.title}
+                            </Link>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+        <div class="flex-1 md:text-right text-center">
+            <Heading tagName="h3" tagSize="h4" class="text-base-900 mb-5">Navigation</Heading>
+            <ul class="flex flex-col gap-2">
+                {
+                    navigation.map((navLink) => (
+                        <li><Link variant={'nav'} href={navLink.href}>{navLink.title}</Link></li>
+                    ))
+                }
+            </ul>
+        </div>
     </div>
-    <p class="copyright">© {year} Ansh Pathak</p>
-  </div>
-</footer>
-<style>
-  footer { border-top:1px solid var(--line); margin-top:4rem; }
-  .footer-inner { max-width:1120px; margin:auto; padding:2rem 1.4rem; display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:1.5rem; }
-  strong { font-size:1.05rem; } p,.footer-links { color:var(--muted); font-size:.84rem; } p { margin-top:.4rem; } .footer-links { display:flex; flex-wrap:wrap; gap:1rem; }
-</style>
+    <div class="flex flex-col text-center mt-12 gap-2">
+        <Text variant={'sm'} class="text-base-900">Ansh Pathak &copy; 2026 All Rights Reserved</Text>
+    </div>
+</Container>
