@@ -16,89 +16,47 @@ isFeatured: true
 isDraft: false
 ---
 
-## Overview
+## Problem
 
-**SafeShare AI** is a local-first AI security assistant that helps individuals and small businesses review files before external sharing. It inspects explicitly authorized folders, surfaces candidate sensitive information with masked previews, applies recipient-specific YAML policies, requires human approval on a file-by-file manifest, and verifies generated archives before enabling download.
+Sharing a folder with a recruiter, vendor, client or AI tool can accidentally expose private identifiers, credentials or financial information. Reviewing files manually is slow, and masking visible text alone does not remove underlying information.
 
-Original files remain untouched, and security-critical rules are enforced by deterministic Python code rather than delegated to an LLM.
+## What I built
 
----
+- Inspects authorized folders locally, detects candidate sensitive information using Presidio, spaCy and custom rules, and applies eight deterministic recipient policies.
+- Uses smart intent routing: known commands run deterministically, ambiguous requests may escalate to optional local Ollama.
+- Creates a file-by-file sharing manifest, with locked exclusions and SHA-256 hash-bound human approval.
+- Generates clean copies, neutralizes CSV formula prefixes, rebuilds text-based PDFs and checks the resulting ZIP before enabling download.
 
-## The Problem
-
-When developers, freelancers, HR teams, and small businesses share project folders, spreadsheets, invoices, resumes, or source code externally:
-- **Accidental Credential & PII Exposure:** A single overlooked `.env` file, database URI, bank account number, PAN/Aadhaar-like identifier, or salary column creates unnecessary exposure.
-- **Manual Review Fatigue:** Checking mixed file types (`.pdf`, `.csv`, `.txt`, `.md`, source code, configs) by hand is slow and inconsistent.
-- **Cloud Privacy Trade-offs:** Uploading sensitive documents to hosted LLM APIs defeats the goal of protecting them before sharing.
-- **Local LLM Latency:** Running a local CPU model on every straightforward security command adds avoidable delay.
-
----
-
-## System Architecture
+## Workflow
 
 ```text
-+----------------------------------+     +----------------------------------+
-|     React + TypeScript Web UI    |---->|         FastAPI Backend          |
-|    (Tailwind CSS, Nginx Proxy)   |     | (Loopback-only, Host/Origin chk) |
-+----------------------------------+     +----------------------------------+
-                                                          |
-                                                          v
-                                         +----------------------------------+
-                                         |     LangGraph Central Agent      |
-                                         |    (6 skills, 12 typed tools)    |
-                                         +----------------------------------+
-                                              /                       \
-                                             v                         v
-                              +---------------------+    +--------------------+
-                              | Smart Intent Router |    |   Optional Local   |
-                              | (Deterministic fast |--->|  Ollama qwen2.5:3b |
-                              |  path for known cmd)|    | (Ambiguous prompts)|
-                              +---------------------+    +--------------------+
-                                             |
-                                             v
-             +---------------------------------------------------------------+
-             | Hybrid Detection (Presidio + spaCy + regex + Luhn/Verhoeff)   |
-             | + Deterministic Policy Engine (8 YAML recipient presets)      |
-             | + Human Approval Gate (SHA-256 hash-bound invalidation)       |
-             | + Clean Regeneration (ReportLab PDF, CSV formula guarding)    |
-             | + Post-Generation Verifier -> Verified ZIP Download           |
-             +---------------------------------------------------------------+
+Authorized folder / React UI
+          |
+       FastAPI
+          |
+       LangGraph intent router
+          +-- known command: deterministic tools
+          +-- ambiguous request: optional local Ollama
+          |
+       Hybrid detection + policy rules
+          |
+       Human approval
+          |
+       Regenerate and verify sharing ZIP
 ```
 
-The system runs locally on a CPU-only laptop without microservices, vector databases, Kubernetes, Kafka, or external cloud AI APIs.
+## Measured results
 
----
+On a seven-command synthetic benchmark, forced local qwen2.5:3b averaged 12,122.1 ms. Smart routing handled all seven recognized commands deterministically at 191.0 ms average, about 98.4% lower latency on that suite. Forced Ollama classified six of seven intents correctly.
 
-## Key Technical Features
+Hybrid detection reached 0.9333 F1 across seven synthetic code/config snippets. The release reports 21 passing pytest tests and two passing Playwright E2E tests.
 
-### 1. Smart Intent Routing
-Calling a local CPU model (`qwen2.5:3b`) for every straightforward command introduced ~12 seconds of avoidable latency. SafeShare routes recognized commands deterministically, escalates ambiguous natural-language requests to optional local Ollama when reachable, and asks for clarification when scope remains uncertain.
+## Engineering decision
 
-Measured on a 7-command synthetic suite (`evaluation/results/smart_routing_benchmark.json`):
-- **Forced `rule_only`:** 7/7 completion, 7/7 intent accuracy, **223.5 ms** average latency.
-- **Forced local Ollama (`qwen2.5:3b`):** 7/7 completion, 6/7 intent accuracy, **12,122.1 ms** average latency.
-- **Smart `auto` routing (recognized commands):** 7/7 handled deterministically, 7/7 intent accuracy, **191.0 ms** average latency (~98.4% reduction on that specific suite). An ambiguous prompt escalated to local `qwen2.5:3b` (`34,270.9 ms` cold CPU).
+The LLM interprets ambiguous intent, but deterministic code controls mandatory removals, approvals and file operations. Security rules do not depend on trusting the model's output. Original input files remain untouched.
 
-### 2. Hybrid Detection & Deterministic Sharing Policies
-- Combines Microsoft Presidio, spaCy (`en_core_web_sm`), custom regex/contextual rules, Luhn/Verhoeff checks, private key blocks, and database connection URI detection (`postgresql://`, `mysql://`, `mongodb+srv://`, `redis://`, `mssql://`).
-- Measured **0.9333 F1** across 7 synthetic code/configuration snippets (`TP 14 / FP 1 / FN 1`) and **1.0000 F1** across 55 synthetic text samples (`56/56` mandatory entities removed).
-- Enforces **8 versioned YAML policies** (`external_client`, `external_vendor`, `external_recruiter`, `external_ai_tool`, `public_report`, `internal_employee`, `internal_payroll`, `custom_org`). LLM output never overrides mandatory redaction rules or locked exclusions.
+## Limitations
 
-### 3. Approval-Gated Sharing Packages & Clean Output Regeneration
-- Classifies each file into `Include`, `Create clean copy`, `Leave out`, or `Needs review`; locks `.env`, key files, and secret-bearing code/config files instead of rewriting executable code.
-- Neutralizes spreadsheet formula prefixes in `.csv` outputs and rebuilds text-based `.pdf` files from scratch with ReportLab (zero source objects, scripts, attachments, or metadata copied).
-- Binds approvals to SHA-256 source and policy hashes; any modification invalidates approval and blocks download (HTTP `403`).
+This is a single-user, loopback MVP, not enterprise DLP. Detection false negatives remain possible, and checks cannot guarantee that a file contains no sensitive data. Regenerated PDFs lose original layout and images. OCR, DOCX/XLSX, authentication and RBAC are out of scope.
 
-### 4. Security Boundaries & Testing
-- Enforces `Path.relative_to()` containment, symlink chain rejection, loopback-only binding (`127.0.0.1`), non-local `Host`/`Origin` HTTP `403` rejection, and `trust_env=False` / `follow_redirects=False` local Ollama calls.
-- Verified with **21 passing `pytest` tests**, **2 passing Playwright E2E tests**, **`0` `npm audit` vulnerabilities** (`react-router-dom` `7.18.8`), Docker Compose, and passing GitHub Actions CI.
-
----
-
-## Current Limitations
-
-- Single-user loopback tool — not enterprise-certified DLP, antivirus, SIEM, or multi-user production software.
-- Benchmarks use small synthetic suites and do not establish general intent accuracy, exhaustive secret detection, or production-scale latency.
-- Detection false negatives remain possible; passing verification checks does not guarantee zero sensitive information remains.
-- Regenerated ReportLab PDFs do not preserve original layout, fonts, or images.
-- Watchdog monitoring covers explicitly enabled folders only; OCR, DOCX/XLSX, and authentication/RBAC are outside v1.0.0 scope.
+[Repository and local setup](https://github.com/ansh62949/SafeShare-AI)

@@ -12,7 +12,7 @@ imageFour: "./images/nutrify/4.jpg"
 liveSite: null
 github: "https://github.com/ansh62949/Nutrify"
 description: "An Indian-food nutrition application with a React frontend and FastAPI backend, combining a 72-dish Indian-food taxonomy with IFCT-based nutrition records, portion correction, and reproducible model experimentation."
-isFeatured: true
+isFeatured: false
 isDraft: false
 ---
 

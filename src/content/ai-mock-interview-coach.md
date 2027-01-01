@@ -12,8 +12,8 @@ imageFour: "./images/ai-mock-interview-coach/4.png"
 liveSite: null
 github: "https://github.com/ansh62949/AI-Mock-Interview-Coach"
 description: "An adaptive technical interview platform powered by a 6-agent LangGraph workflow, 5-state candidate answer classification, ReAct vector retrieval, and strict Pydantic schemas."
-isFeatured: true
-isDraft: false
+isFeatured: false
+isDraft: true
 ---
 
 ## Overview

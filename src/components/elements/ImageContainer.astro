@@ -1,20 +1,11 @@
 ---
-// assets 
 import { Image } from "astro:assets";
-import barCode from "../../assets/ui/barcode.svg";
-
 const {src, alt} = Astro.props;
 ---
-<div class="flex flex-col items-end gap-2 w-full h-full">
-    <Image src={barCode} alt="Bar Code" loading="eager"/>
-    <div class="p-4 border-2 border-base-900 w-full h-full">
-        <Image 
-            src={src} 
-            alt={alt} 
-            loading="eager" 
-            class="w-full h-full object-cover grayscale-75" 
-            widths={[300, 450, 700, 1100, src.width]}
-            sizes={`(max-width: 320px) 300px, (max-width: 480px) 450px,(max-width: 768px) 700px, (max-width: 1200px) 1100px, ${src.width}px`}
-            />
-    </div>
+<div class="media-frame">
+  <Image src={src} alt={alt} width={1100} loading="lazy" />
 </div>
+<style>
+ .media-frame { width:100%; height:100%; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface); }
+ .media-frame img { width:100%; height:100%; object-fit:contain; display:block; }
+</style>

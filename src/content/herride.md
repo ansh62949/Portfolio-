@@ -16,79 +16,37 @@ isFeatured: true
 isDraft: false
 ---
 
-## Overview
+## Problem
 
-**HerRide** is a ride-hailing MVP focused on women riders, with trip management, driver discovery, safety workflows and an admin dispatch interface. The backend uses Java 21, Spring Boot, PostgreSQL, Redis GEO, Apache Kafka and STOMP messaging.
+Women riders may want a ride-hailing option with verified women drivers and safety workflows. HerRide explores a mobility MVP spanning rider, driver and admin interfaces.
 
----
+## What I built
 
-## The Problem
+- **Driver discovery:** Redis GEO indexes available driver locations. Trip matching searches within 10 km.
+- **Matching:** verified, online women drivers are scored on distance (40%), rating (30%), acceptance rate (20%) and idle time (10%).
+- **Event-driven trips:** Kafka carries request, acceptance, status, completion and cancellation events; local Spring events are available as a fallback.
+- **Authentication:** stateless JWT security for REST APIs with refresh-token rotation.
+- **Safety:** SOS alerts, trusted contacts and ride sharing.
 
-Women across Indian urban centers face persistent safety anxieties during daily commutes:
-- **Unverified Driver Identities:** Conventional ride platforms do not guarantee verified female drivers for late-night or solitary rides.
-- **Database Proximity Bottlenecks:** Querying driver locations within a 3–5 km radius using SQL relational databases causes expensive, high-latency table scans.
-- **Slow Emergency Escalation:** Traditional monoliths process SOS alerts synchronously on API request threads, risking timeouts during high-load traffic spikes.
-- **High-Frequency Chat Overhead:** Writing transient in-ride driver/passenger messaging directly to persistent disk storage degrades database I/O performance.
-
----
-
-## System Architecture
+## Architecture
 
 ```text
-+----------------------------------------------------------------+
-|                   Client Layer (React 18 + Zustand)             |
-|       Rider Web App  ·  Driver Web App  ·  Admin Safety Board   |
-+----------------------------------------------------------------+
-                         |
-                         v (HTTPS REST / WSS STOMP)
-+----------------------------------------------------------------+
-|                    Spring Boot Core Gateway                      |
-|     Spring Security (JWT) · Trip Service · Safety Service      |
-+----------------------------------------------------------------+
-             /                     |                    \
-            /                      |                     \
-           v                       v                      v
-+--------------------+   +-------------------+   +---------------+
-|     Redis 7 GEO    |   |   Apache Kafka    |   | PostgreSQL 16 |
-|  Spatial In-Memory |   | 4 Decoupled Topics|   | Relational DB |
-+--------------------+   +-------------------+   +---------------+
-                                   |
-                                   v (trip.sos)
-                         +-------------------+
-                         | Termii SMS Alerts |
-                         | & Admin Dispatch  |
-                         +-------------------+
+React rider / driver / admin
+          |
+       Spring Boot (JWT, trip and safety services)
+          |
+          +-- Redis GEO: nearby drivers
+          +-- PostgreSQL: trip records
+          +-- Kafka: trip and safety events
+          +-- STOMP: updates to clients
 ```
 
----
+## Engineering decision
 
-## Core Engineering Implementations
+Redis GEO supports radius-based driver discovery without repeatedly scanning relational trip data. Kafka separates lifecycle events from their consumers; Spring events provide a local fallback. The implementation is a portfolio MVP rather than a verified production-scale mobility platform.
 
-### 1. Sub-Second Driver Proximity Matching with Redis GEO
-- Online drivers broadcast coordinate pings every 8 seconds via `POST /api/v1/drivers/location`.
-- The backend writes coordinates directly to a Redis geospatial index using `GEOADD drivers:geo <longitude> <latitude> <driverId>`.
-- When a rider requests nearby vehicles, the backend performs a radial query using `GEORADIUS drivers:geo <lng> <lat> 5 km`.
-- This eliminates all SQL geometric full-table scans, returning nearby active drivers in sub-milliseconds to render animated moving icons on the client map.
+## Limitations
 
-### 2. Decoupled Event-Driven Pipeline via Apache Kafka
-Key lifecycle events are published asynchronously to four dedicated Kafka topics:
-- `trip.requested`: Decouples driver dispatch matching algorithms from API request threads.
-- `trip.accepted`: Alerts riders that a driver has matched.
-- `trip.completed`: Triggers dashboard metrics calculation and asynchronous invoice generation.
-- `trip.sos`: High-priority safety topic that instantly dispatches emergency alerts without blocking API execution.
+The frontend demo uses simulated coordinates around Delhi, not live GPS. WebSocket paths are not JWT-protected in the same way as REST APIs. No production load or emergency-response guarantees are claimed.
 
-### 3. Emergency SOS Escalation & Dispatch Center
-- Triggering the SOS alarm immediately publishes an event to the `trip.sos` Kafka topic.
-- An asynchronous consumer triggers the **Termii SMS Gateway**, sending an emergency SMS with a real-time Google Maps live-tracking link directly to all linked Trusted Contacts.
-- Simultaneously, telemetry data is broadcast over STOMP WebSockets to `/topic/admin/sos`, flashing an audio-visual emergency alarm on the **Admin Safety Dispatch Board**.
-
-### 4. Bilateral In-Memory STOMP WebSockets Chat
-- Active in-ride messaging between rider and driver is routed over STOMP WebSockets on `/topic/trips/{tripId}/chat`.
-- To prevent heavy disk writes for ephemeral communications, chat messages are cached in a thread-safe `ConcurrentHashMap` during the active trip.
-- When the trip completes, the cache is cleanly purged, preserving database performance.
-
-### 5. Localized Indian Mobility Features & Safety Rules
-- **Female-Only Enforcement:** Signup API validates gender strictly as `FEMALE` for both drivers and riders; non-female registrations are rejected at the security filter layer.
-- **Mobile OTP Authentication:** Passwordless phone number + verification OTP login inspired by top Indian apps.
-- **Five Vehicle Tiers:** Bike, Auto Rickshaw, Mini, Sedan, and SUV.
-- **Resilient Payment Simulator:** Fallback circuit breaker supporting UPI (GPay, PhonePe, Paytm), RuPay Cards, and Netbanking.
+[Repository](https://github.com/ansh62949/Herride) · [Live demo](https://herride-six.vercel.app/) · [API docs](https://herride.onrender.com/swagger-ui.html)
