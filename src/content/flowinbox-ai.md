@@ -16,82 +16,42 @@ isFeatured: true
 isDraft: false
 ---
 
-## Overview
+## Problem
 
-**FlowInbox AI** is an AI-assisted email workspace that uses LangGraph workflows to analyze email threads, retrieve relevant context and prepare replies. Consequential actions are gated by human approval.
+Important emails and calendar requests often require time-consuming reading and context gathering. Letting an agent send a reply or change an event without review creates avoidable risk.
 
----
+## What I built
 
-## The Problem
+- **Classification and drafting:** needs-reply analysis provides a decision, confidence, reason and urgency.
+- **Hybrid retrieval:** dense vector search and PostgreSQL keyword matching are combined using Reciprocal Rank Fusion.
+- **Human approval:** sending emails and creating or updating events require explicit approval.
+- **MCP tools:** HTTP and stdio transports expose workflow capabilities.
+- **Delivery:** user-isolation and approval tests, GitHub Actions workflows, Docker and Kubernetes configuration.
 
-Knowledge workers spend hours every day managing fragmented communication channels:
-- **Email Overload:** Unstructured inboxes bury high-urgency business requests under marketing newsletters and routine notifications.
-- **Ungrounded LLM Responses:** Generic AI drafting tools hallucinate information because they lack access to deep conversational context and past calendar commitments.
-- **Runaway Autonomous Risk:** Allowing AI agents to send unreviewed emails or alter calendar schedules introduces serious professional liability.
-- **Fragile Cloud Deployments:** Production agent workflows require resilient multi-service orchestration that can self-heal without human sysadmin intervention.
-
----
-
-## System Architecture
+## Architecture
 
 ```text
-                      +---------------------------------------+
-                      |          React 18 + Vite Web          |
-                      |       (Tailwind CSS, Nginx Proxy)     |
-                      +---------------------------------------+
-                                          |
-                                          v (HTTP / REST)
-                      +---------------------------------------+
-                      |         FastAPI Async Backend         |
-                      |   (LangGraph Agent, Async SQLAlchemy) |
-                      +---------------------------------------+
-                                /          |          \
-                               /           |           \
-                              v            v            v
-                 +-----------------+  +---------+  +-----------------+
-                 |   PostgreSQL    |  |  Redis  |  |  Qdrant Vector  |
-                 | (Relational DB) |  | (Cache) |  |   (Hybrid RAG)  |
-                 +-----------------+  +---------+  +-----------------+
+React / MCP tools
+      |
+    FastAPI
+      |
+  LangGraph workflow
+      +-- Qdrant in-memory dense search
+      +-- PostgreSQL ILIKE keyword matching
+      |
+  Reciprocal Rank Fusion
+      |
+  Classify / draft
+      |
+  Approval required for consequential actions
 ```
 
-The system coordinates five core components:
-1. **React 18 + Vite Frontend:** Responsive interface with dual access modes (Live OAuth 2.0 and pre-populated 1-click Evaluator Demo mode).
-2. **FastAPI Async Backend:** Asynchronous API handling background sync, OAuth token workflows and review requests.
-3. **LangGraph StateGraph Engine:** Stateful agent workflows orchestrating thread analysis, sentiment classification, and response drafting.
-4. **Hybrid RAG Storage:** Dense Qdrant retrieval combined with PostgreSQL `ILIKE` keyword search.
-5. **Model Context Protocol (MCP):** HTTP and stdio tool transport exposing inbox tools to external MCP clients.
+## Engineering decision
 
----
+Lexical and dense retrieval complement each other. The workflow drafts and proposes, while an explicit approval boundary controls consequential actions.
 
-## Key Technical Features
+## Limitations
 
-### 1. Dual-Engine Hybrid RAG with Reciprocal Rank Fusion (RRF)
-Email context retrieval merges two complementary paradigms:
-- **Dense Vector Search (Qdrant):** Captures semantic intent and topical similarity across email conversations.
-- **Lexical Keyword Search (PostgreSQL ILIKE):** Ensures exact and partial text matches on critical entities, names and terminology.
-- **Reciprocal Rank Fusion:** Scores from both retrieval engines are merged into a unified relevance rank before prompting the LLM, eliminating hallucinations while ensuring precision.
+Vector data is in-memory and not persisted. Redis and a Qdrant service appear in infrastructure configuration, but the application does not connect to them. SSE transport is not implemented.
 
-### 2. Human-in-the-Loop Safety Gate
-FlowInbox enforces strict safety boundaries:
-- Actions categorized as read-only (reading threads, summarizing context, classifying sentiment) execute autonomously.
-- Consequential actions (`send_email`, `create_calendar_event`) generate a pending approval state with explicit parameters.
-- No outbound email or calendar invite is dispatched without verified human authorization in the UI.
-
-### 3. Model Context Protocol (MCP) Tool Exposure
-FlowInbox implements the Model Context Protocol (MCP) over HTTP and stdio transports. This allows external AI clients—such as **Claude Desktop** and **Cursor**—to invoke FlowInbox tools:
-- `search_inbox`
-- `summarize_thread`
-- `stage_email_draft`
-- `check_calendar_availability`
-
-### 4. LLM Routing & Fallback
-The agent workflow prioritizes Groq (`llama-3.3-70b-versatile`) as the primary low-latency tool-calling model, with automatic fallback routing to Google Gemini to prevent disruption during provider rate limits.
-
----
-
-## Production Kubernetes & CI/CD Evidence
-
-FlowInbox is packaged with production-aligned Kubernetes manifests designed for multi-service orchestration on local `kind` clusters or cloud Kubernetes environments:
-- **5-Service Cluster Topology:** Backend API, Frontend SPA, PostgreSQL, Qdrant Vector Store, and Redis Cache in the dedicated `flowinbox` namespace.
-- **Automated Pod Self-Healing:** Configured with liveness and readiness probes. In documented testing, terminating the backend pod triggered immediate automatic scheduling and healthy replacement within 4 seconds without service outage.
-- **Automated CI/CD:** GitHub Actions executes a 16-test backend `pytest` test suite, validates Vite frontend compilation, and uses Docker Buildx with layer caching to publish multi-architecture images to GitHub Container Registry (GHCR).
+[Repository](https://github.com/ansh62949/FlowInbox) · [Live demo](https://flow-inbox.vercel.app/) · [Full-stack deployment](https://flowinbox-f93i.onrender.com)

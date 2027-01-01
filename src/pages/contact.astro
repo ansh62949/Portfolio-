@@ -1,16 +1,15 @@
 ---
-// layout 
-import Layout from "../layouts/Layout.astro"
-
-// components
-import Intro from "../components/sections/contact/Intro.astro"
-import ContactDetails from "../components/sections/contact/ContactDetails.astro"
+import Layout from "../layouts/Layout.astro";
+const contacts = [
+  ["Email","ansh62949@gmail.com","mailto:ansh62949@gmail.com"],
+  ["GitHub","ansh62949","https://github.com/ansh62949"],
+  ["LinkedIn","Ansh Pathak","https://www.linkedin.com/in/anshpathak/"],
+  ["LeetCode","ansh62949","https://leetcode.com/u/ansh62949/"]
+];
 ---
-
-<Layout 
-    title="Contact Ansh Pathak"
-    description="Get in touch with Ansh Pathak — Email, GitHub, LinkedIn, and LeetCode."
->
-    <Intro />
-    <ContactDetails />
+<Layout title="Contact" description="Contact Ansh Pathak for AI, backend and software engineering opportunities.">
+ <section class="contact"><h1>Get in touch.</h1><p>I'm open to AI Engineer, Backend Engineer and Software Engineer internships and early-career roles. Based in Greater Noida, India.</p><div class="contact-links">{contacts.map(([title,label,href])=><a href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"><span>{title}</span><strong>{label} ↗</strong></a>)}</div></section>
 </Layout>
+<style>
+ .contact {max-width:750px;} h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:700;letter-spacing:-.06em;} p{font-size:1.2rem;color:var(--muted);line-height:1.6;margin:1rem 0 2rem;} .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;} a{padding:1.1rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow-wrap:anywhere;} span{display:block;font-size:.8rem;color:var(--muted);} strong{display:block;margin-top:.3rem;} @media(max-width:600px){.contact-links{grid-template-columns:1fr;}}
+</style>
