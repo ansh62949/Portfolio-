@@ -22,7 +22,7 @@ Use the Node version supported by the project's installed Astro version. No back
 
 The homepage follows the profile README's featured order: HerRide, SafeShare AI, PRSense AI and FlowInbox AI. Nutrify is included as a separate model-experiment case study. Project details, images and links are in `src/content/`; the featured order, highlights, skills and achievements are in `src/data/portfolio.js`.
 
-Keep benchmarks scoped to their test sets and document limitations. Do not report mock functionality as live functionality. Existing resume PDFs are served from `public/`.
+Keep benchmarks scoped to their test sets and document limitations. Do not report mock functionality as live functionality. The portfolio serves a single AI Engineer (Fresher) resume, including backend engineering skills, from `public/Ansh_Pathak_AI_ML_Resume.pdf`.
 
 ## Deployment
 
